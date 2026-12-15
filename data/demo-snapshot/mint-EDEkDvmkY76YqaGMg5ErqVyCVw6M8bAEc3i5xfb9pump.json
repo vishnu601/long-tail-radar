@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631273
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "EDEkDvmkY76YqaGMg5ErqVyCVw6M8bAEc3i5xfb9pump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "EDEkDvmkY76YqaGMg5ErqVyCVw6M8bAEc3i5xfb9pump",
+                  "name": "5 sec mayhem",
+                  "symbol": "5SEC",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmTGpaVABg4ir3aeSojNVesYbTcPX9SpsrBZ5AktmVf33q"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "2000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 401
+      },
+      "executable": false,
+      "lamports": 1362175,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 401
+    }
+  },
+  "id": 1
+}

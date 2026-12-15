@@ -58,10 +58,39 @@ function shortenAddress(address: string): string {
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
 }
 
-function getTopFlagMessage(risk: RiskResult | undefined): string {
-  if (!risk) return "No flags triggered";
-  const triggered = risk.flags.find((f) => f.triggered);
-  return triggered ? triggered.message : "No flags triggered";
+function getRiskReasonSummary(risk: RiskResult | undefined): {
+  otherReason: string | null;
+  authorityStatus: "active" | "revoked" | "unknown";
+  authorityLine: string;
+} {
+  if (!risk) {
+    return {
+      otherReason: "No flags triggered",
+      authorityStatus: "unknown",
+      authorityLine: "Mint/freeze: couldn't check",
+    };
+  }
+
+  const mintFlag = risk.flags.find((f) => f.id === "mint_freeze_authority");
+  const otherTriggered = risk.flags.find(
+    (f) => f.id !== "mint_freeze_authority" && f.triggered
+  );
+  const authorityStatus = mintFlag?.authorityDetail?.status ?? "unknown";
+
+  let authorityLine = "Mint/freeze: couldn't check";
+  if (authorityStatus === "revoked") {
+    authorityLine = "Authorities revoked ✓";
+  } else if (authorityStatus === "active" && mintFlag) {
+    authorityLine = mintFlag.message;
+  }
+
+  const otherReason = otherTriggered
+    ? otherTriggered.message
+    : authorityStatus === "active"
+      ? null
+      : "No flags triggered";
+
+  return { otherReason, authorityStatus, authorityLine };
 }
 
 function riskBadgeClass(score: RiskResult["score"]): string {
@@ -312,9 +341,17 @@ export default function RadarPage() {
               {sortedPools.map((pool) => {
                 const risk = data?.risks[pool.address];
                 const score = risk?.score ?? "Low";
-                const reason = getTopFlagMessage(risk);
+                const { otherReason, authorityStatus, authorityLine } =
+                  getRiskReasonSummary(risk);
                 const href = `/pool/${encodeURIComponent(pool.address)}`;
                 const isPinned = pinned.includes(pool.address);
+
+                const authorityClass =
+                  authorityStatus === "active"
+                    ? styles.authorityActive
+                    : authorityStatus === "revoked"
+                      ? styles.authorityRevoked
+                      : styles.authorityUnknown;
 
                 return (
                   <tr
@@ -349,7 +386,15 @@ export default function RadarPage() {
                     <td className={styles.numCol}>{formatUsd(pool.fdvUsd)}</td>
                     <td className={styles.riskCell}>
                       <span className={riskBadgeClass(score)}>{score}</span>
-                      <p className={styles.riskReason}>{reason}</p>
+                      {authorityStatus === "active" && (
+                        <p className={authorityClass}>{authorityLine}</p>
+                      )}
+                      {otherReason && (
+                        <p className={styles.riskReason}>{otherReason}</p>
+                      )}
+                      {authorityStatus !== "active" && (
+                        <p className={authorityClass}>{authorityLine}</p>
+                      )}
                     </td>
                     <td className={styles.numCol}>
                       <button

@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631305
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "2U4izvLnLtuibWvz4Ur9a5Wr41CivNFv7LBXxw6apump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "2U4izvLnLtuibWvz4Ur9a5Wr41CivNFv7LBXxw6apump",
+                  "name": "Pierozor",
+                  "symbol": "PIEROZOR",
+                  "updateAuthority": null,
+                  "uri": "https://m.rapidlaunch.io/m/oFgNrC58c"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 370
+      },
+      "executable": false,
+      "lamports": 1282350,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 370
+    }
+  },
+  "id": 1
+}

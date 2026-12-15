@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631291
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "67huYNjb48f37oN2T9cD29HDEjspeBUkF1u7pAQ9pump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "67huYNjb48f37oN2T9cD29HDEjspeBUkF1u7pAQ9pump",
+                  "name": "🐸 Moon Frog",
+                  "symbol": "$MFRG",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmfMqtoYDPe9L5zpFax98Nk5d7pTc6q4WwUkbzz9cnfxJJ"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "2000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 404
+      },
+      "executable": false,
+      "lamports": 1369900,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 404
+    }
+  },
+  "id": 1
+}

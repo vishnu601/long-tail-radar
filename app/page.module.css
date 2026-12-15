@@ -270,6 +270,29 @@
   color: var(--text-secondary);
 }
 
+.authorityActive {
+  margin: 0.32rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--high-fg);
+}
+
+.authorityRevoked {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--low-fg);
+}
+
+.authorityUnknown {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
 .stateBox {
   padding: 2.25rem 1.25rem;
   border: 1px solid var(--border-color);

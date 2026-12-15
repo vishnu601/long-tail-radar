@@ -60,6 +60,29 @@
   color: #166534;
 }
 
+.authorityLine {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.authorityActive {
+  background: #fde2e1;
+  color: #9b1c1c;
+}
+
+.authorityRevoked {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.authorityUnknown {
+  background: #f1f5f9;
+  color: #475569;
+}
+
 .flagList {
   margin: 0;
   padding: 0 0 0 1rem;

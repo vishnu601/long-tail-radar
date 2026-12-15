@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631293
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "GZzGFfbtDr5ATgGBx7UrNJbVuXUkc4uB71rrm3BZpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "GZzGFfbtDr5ATgGBx7UrNJbVuXUkc4uB71rrm3BZpump",
+                  "name": "Panther",
+                  "symbol": "Panther",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmbgCZ3qbot2H4eq6uLNSHfnwnKAXTRM9wJEMyfoT5UMju"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "2000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 399
+      },
+      "executable": false,
+      "lamports": 1357025,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 399
+    }
+  },
+  "id": 1
+}

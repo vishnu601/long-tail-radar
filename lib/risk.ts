@@ -1,4 +1,10 @@
-import type { Pool, RiskFlag, RiskFlagId, RiskResult } from "./types";
+import type {
+  MintAuthorityStatus,
+  Pool,
+  RiskFlag,
+  RiskFlagId,
+  RiskResult,
+} from "./types";
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 60 * MS_PER_MINUTE;
@@ -204,6 +210,107 @@ function liquidityVsCohortFlag(pool: Pool, cohort: Pool[]): RiskFlag {
   };
 }
 
+const AUTHORITY_WHY_IT_MATTERS =
+  "Mint authority lets the creator print more tokens and dilute holders; freeze authority lets them lock holders' token accounts from trading.";
+
+function shortenPubkey(pubkey: string): string {
+  if (pubkey.length <= 12) return pubkey;
+  return `${pubkey.slice(0, 6)}...${pubkey.slice(-4)}`;
+}
+
+function mintFreezeAuthorityFlag(
+  pool: Pool,
+  mintStatus?: MintAuthorityStatus
+): RiskFlag {
+  const id: RiskFlagId = "mint_freeze_authority";
+  if (!mintStatus || mintStatus.status === "unknown") {
+    return {
+      id,
+      triggered: false,
+      severity: "low",
+      message: "Mint & freeze authorities: couldn't check.",
+      whyItMatters: AUTHORITY_WHY_IT_MATTERS,
+      authorityDetail: {
+        status: "unknown",
+        mintAddress: mintStatus?.mintAddress ?? pool.baseTokenMint ?? null,
+        program: null,
+        mintAuthority: null,
+        freezeAuthority: null,
+      },
+    };
+  }
+
+  const { mintAuthority, freezeAuthority, program, mintAddress } = mintStatus;
+  const hasMint = mintAuthority !== null;
+  const hasFreeze = freezeAuthority !== null;
+
+  if (hasMint && hasFreeze) {
+    return {
+      id,
+      triggered: true,
+      severity: "high",
+      message: `Creator can still mint & freeze — mintAuthority (${shortenPubkey(mintAuthority)}) and freezeAuthority (${shortenPubkey(freezeAuthority)}) are active.`,
+      whyItMatters: AUTHORITY_WHY_IT_MATTERS,
+      authorityDetail: {
+        status: "active",
+        mintAddress,
+        program,
+        mintAuthority,
+        freezeAuthority,
+      },
+    };
+  }
+
+  if (hasMint) {
+    return {
+      id,
+      triggered: true,
+      severity: "high",
+      message: `Creator can still mint tokens — mintAuthority (${shortenPubkey(mintAuthority)}) is active; freezeAuthority is revoked.`,
+      whyItMatters: AUTHORITY_WHY_IT_MATTERS,
+      authorityDetail: {
+        status: "active",
+        mintAddress,
+        program,
+        mintAuthority,
+        freezeAuthority: null,
+      },
+    };
+  }
+
+  if (hasFreeze) {
+    return {
+      id,
+      triggered: true,
+      severity: "high",
+      message: `Creator can still freeze holders — freezeAuthority (${shortenPubkey(freezeAuthority)}) is active; mintAuthority is revoked.`,
+      whyItMatters: AUTHORITY_WHY_IT_MATTERS,
+      authorityDetail: {
+        status: "active",
+        mintAddress,
+        program,
+        mintAuthority: null,
+        freezeAuthority,
+      },
+    };
+  }
+
+  return {
+    id,
+    triggered: false,
+    severity: "low",
+    message: "Authorities revoked ✓ — both mintAuthority and freezeAuthority are null.",
+    whyItMatters: AUTHORITY_WHY_IT_MATTERS,
+    authorityDetail: {
+      status: "revoked",
+      mintAddress,
+      program,
+      mintAuthority: null,
+      freezeAuthority: null,
+    },
+  };
+}
+
 function scoreFromFlags(flags: RiskFlag[]): "Low" | "Medium" | "High" {
   if (flags.some((f) => f.triggered && f.severity === "high")) return "High";
   if (flags.some((f) => f.triggered && f.severity === "medium")) return "Medium";
@@ -212,9 +319,14 @@ function scoreFromFlags(flags: RiskFlag[]): "Low" | "Medium" | "High" {
 
 /**
  * Computes explainable risk flags for a single pool against a cohort
- * (typically the full list it was fetched alongside). Pure function — no I/O.
+ * (typically the full list it was fetched alongside), plus optional Solana
+ * mint/freeze authority check. Pure function — no I/O.
  */
-export function computeRisk(pool: Pool, cohort: Pool[]): RiskResult {
+export function computeRisk(
+  pool: Pool,
+  cohort: Pool[],
+  mintAuthority?: MintAuthorityStatus
+): RiskResult {
   const now = Date.now();
   const flags: RiskFlag[] = [
     thinLiquidityFlag(pool),
@@ -223,6 +335,7 @@ export function computeRisk(pool: Pool, cohort: Pool[]): RiskResult {
     extremeVolatilityFlag(pool),
     fdvOverhangFlag(pool),
     liquidityVsCohortFlag(pool, cohort),
+    mintFreezeAuthorityFlag(pool, mintAuthority),
   ];
 
   return {

@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631282
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "3NtGQ6yQw87CYBZxGJicbUX416qMGtHqMFzrBiAsJafx"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "3NtGQ6yQw87CYBZxGJicbUX416qMGtHqMFzrBiAsJafx",
+                  "name": "HOLY AURA",
+                  "symbol": "AURA",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/c25484974ae343e9.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "150308613299138"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 376
+      },
+      "executable": false,
+      "lamports": 1297800,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 376
+    }
+  },
+  "id": 1
+}

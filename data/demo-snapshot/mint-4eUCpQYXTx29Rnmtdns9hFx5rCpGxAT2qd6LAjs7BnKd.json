@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631299
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "4eUCpQYXTx29Rnmtdns9hFx5rCpGxAT2qd6LAjs7BnKd"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "4eUCpQYXTx29Rnmtdns9hFx5rCpGxAT2qd6LAjs7BnKd",
+                  "name": "Matsuba",
+                  "symbol": "まつば",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/c573c4e17ba945bb.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 379
+      },
+      "executable": false,
+      "lamports": 1305525,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 379
+    }
+  },
+  "id": 1
+}

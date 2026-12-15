@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631295
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "7ZHYoUVJJ667EVZFmZDbUucespBhrAJ6mw4FU42Vpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "7ZHYoUVJJ667EVZFmZDbUucespBhrAJ6mw4FU42Vpump",
+                  "name": "sexy clav",
+                  "symbol": "CLAV",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmVHmUM18R3s9bMxRs71r7Dkw8h9ndZPGEHxFgY7iUhwXq"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "2000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 398
+      },
+      "executable": false,
+      "lamports": 1354450,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 398
+    }
+  },
+  "id": 1
+}

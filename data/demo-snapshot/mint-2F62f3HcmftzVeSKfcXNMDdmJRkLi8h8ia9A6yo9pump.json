@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631311
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "2F62f3HcmftzVeSKfcXNMDdmJRkLi8h8ia9A6yo9pump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "2F62f3HcmftzVeSKfcXNMDdmJRkLi8h8ia9A6yo9pump",
+                  "name": "Bokshimi",
+                  "symbol": "복심이",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/879fa7b76dae40d5.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 380
+      },
+      "executable": false,
+      "lamports": 1308100,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 380
+    }
+  },
+  "id": 1
+}

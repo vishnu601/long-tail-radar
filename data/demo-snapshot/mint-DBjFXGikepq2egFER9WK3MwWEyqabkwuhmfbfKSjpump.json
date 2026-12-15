@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631298
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "DBjFXGikepq2egFER9WK3MwWEyqabkwuhmfbfKSjpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "DBjFXGikepq2egFER9WK3MwWEyqabkwuhmfbfKSjpump",
+                  "name": "The Loyal Runner",
+                  "symbol": "Gobi",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/bafkreietuksm323fci2ri7e3vfxcoxcxdx4c7ebrev3xftwjujz4xfl75a"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 418
+      },
+      "executable": false,
+      "lamports": 1405950,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 418
+    }
+  },
+  "id": 1
+}

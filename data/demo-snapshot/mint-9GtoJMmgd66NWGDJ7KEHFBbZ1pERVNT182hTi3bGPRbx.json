@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631271
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "9GtoJMmgd66NWGDJ7KEHFBbZ1pERVNT182hTi3bGPRbx"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "9GtoJMmgd66NWGDJ7KEHFBbZ1pERVNT182hTi3bGPRbx",
+                  "name": "Kiwito Junior",
+                  "symbol": "Kiwito",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/b14bd6dab2cc4eca.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 382
+      },
+      "executable": false,
+      "lamports": 1313250,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 382
+    }
+  },
+  "id": 1
+}

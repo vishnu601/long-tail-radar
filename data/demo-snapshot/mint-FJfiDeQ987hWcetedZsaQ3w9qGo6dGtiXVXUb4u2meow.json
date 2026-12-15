@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631280
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "FJfiDeQ987hWcetedZsaQ3w9qGo6dGtiXVXUb4u2meow"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "FJfiDeQ987hWcetedZsaQ3w9qGo6dGtiXVXUb4u2meow",
+                  "name": "MarketCat",
+                  "symbol": "MCAT",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/8d79cf18289f48cc.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 376
+      },
+      "executable": false,
+      "lamports": 1297800,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 376
+    }
+  },
+  "id": 1
+}

@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631278
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "cXAG3j1Xw7yfcVgWdvwM1sfb63zMF2srVEMNEUaP3U7"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "cXAG3j1Xw7yfcVgWdvwM1sfb63zMF2srVEMNEUaP3U7",
+                  "name": "SwingVerse",
+                  "symbol": "SwingVerse",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs2.extraction.live/ipfs/cXAG3j1Xw7yfcVgWdvwM1sfb63zMF2srVEMNEUaP3U7"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "968268209844169"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 416
+      },
+      "executable": false,
+      "lamports": 1400800,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 416
+    }
+  },
+  "id": 1
+}

@@ -81,7 +81,25 @@ export default function EmbedPage({
   }
 
   const { pool, risk } = data;
-  const topFlags = risk.flags.filter((f) => f.triggered).slice(0, 2);
+  const mintFlag = risk.flags.find((f) => f.id === "mint_freeze_authority");
+  const authStatus = mintFlag?.authorityDetail?.status ?? "unknown";
+  const topFlags = risk.flags
+    .filter((f) => f.id !== "mint_freeze_authority" && f.triggered)
+    .slice(0, 2);
+
+  const authorityText =
+    authStatus === "active" && mintFlag
+      ? mintFlag.message
+      : authStatus === "revoked"
+        ? "Authorities revoked ✓"
+        : "Mint/freeze: couldn't check";
+
+  const authorityClass =
+    authStatus === "active"
+      ? `${styles.authorityLine} ${styles.authorityActive}`
+      : authStatus === "revoked"
+        ? `${styles.authorityLine} ${styles.authorityRevoked}`
+        : `${styles.authorityLine} ${styles.authorityUnknown}`;
 
   return (
     <div className={styles.card}>
@@ -94,9 +112,15 @@ export default function EmbedPage({
 
       <div className={riskBadgeClass(risk.score)}>{risk.score} risk</div>
 
+      <div className={authorityClass}>{authorityText}</div>
+
       <ul className={styles.flagList}>
         {topFlags.length === 0 && (
-          <li className={styles.flagItem}>No risk flags triggered</li>
+          <li className={styles.flagItem}>
+            {authStatus === "active"
+              ? "No other risk flags triggered"
+              : "No risk flags triggered"}
+          </li>
         )}
         {topFlags.map((flag) => (
           <li key={flag.id} className={styles.flagItem}>
@@ -106,7 +130,7 @@ export default function EmbedPage({
       </ul>
 
       <footer className={styles.footer}>
-        Long-Tail Radar · Data via CoinGecko · Not financial advice
+        Long-Tail Radar · Data via CoinGecko & Solana RPC · Not financial advice
         {(data.demoMode ?? SSR_DEMO_MODE_GUESS) && (
           <div className={styles.demoModeNote}>
             Demo data — recorded CoinGecko snapshot (not live).

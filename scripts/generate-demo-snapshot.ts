@@ -23,6 +23,9 @@ type NewPoolResource = {
   id: string;
   type: string;
   attributes: NewPoolAttributes;
+  relationships?: {
+    base_token?: { data?: { id?: string } };
+  };
 };
 
 type NewPoolsResponse = {
@@ -30,6 +33,7 @@ type NewPoolsResponse = {
 };
 
 const SNAPSHOT_DIR = path.join(process.cwd(), "data", "demo-snapshot");
+const DEFAULT_SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com";
 
 async function loadDotEnvIfNeeded(): Promise<void> {
   if (process.env.COINGECKO_API_KEY) return;
@@ -122,16 +126,83 @@ async function writeJson(fileName: string, data: unknown): Promise<void> {
   await writeFile(target, JSON.stringify(data, null, 2) + "\n", "utf-8");
 }
 
+function extractBaseMint(pool: NewPoolResource): string | null {
+  const id = pool.relationships?.base_token?.data?.id;
+  if (typeof id !== "string") return null;
+  if (id.startsWith("solana_")) {
+    const mint = id.slice("solana_".length);
+    return mint.length > 0 ? mint : null;
+  }
+  return null;
+}
+
+async function fetchMintAccountInfoRpc(
+  mint: string,
+  rpcUrl: string
+): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5_000);
+  try {
+    const res = await fetch(rpcUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "getAccountInfo",
+        params: [mint, { encoding: "jsonParsed" }],
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Solana RPC HTTP ${res.status}`);
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function captureMintSnapshots(pools: NewPoolResource[]): Promise<void> {
+  const rpcUrl =
+    (process.env.SOLANA_RPC_URL ?? "").trim() || DEFAULT_SOLANA_RPC_URL;
+  const mints = Array.from(
+    new Set(
+      pools
+        .map(extractBaseMint)
+        .filter((mint): mint is string => mint !== null)
+    )
+  );
+  console.log(`Capturing Solana RPC getAccountInfo for ${mints.length} mints via ${rpcUrl} ...`);
+  for (const mint of mints) {
+    await sleep(350);
+    const rpcResponse = await fetchMintAccountInfoRpc(mint, rpcUrl);
+    await writeJson(`mint-${mint}.json`, rpcResponse);
+    console.log(`Saved mint-${mint}.json`);
+  }
+}
+
 async function main(): Promise<void> {
   await loadDotEnvIfNeeded();
+  await mkdir(SNAPSHOT_DIR, { recursive: true });
+
+  const mintsOnly = process.argv.includes("--mints-only");
+  let newPools: NewPoolsResponse;
+
+  if (mintsOnly) {
+    const raw = await readFile(path.join(SNAPSHOT_DIR, "new-pools.json"), "utf-8");
+    newPools = JSON.parse(raw) as NewPoolsResponse;
+    console.log(`Loaded existing new-pools.json (${newPools.data?.length ?? 0} pools)`);
+    await captureMintSnapshots(newPools.data ?? []);
+    return;
+  }
+
   if (!process.env.COINGECKO_API_KEY) {
     throw new Error("COINGECKO_API_KEY is not set in environment or .env");
   }
 
-  await mkdir(SNAPSHOT_DIR, { recursive: true });
-
   console.log("Fetching /onchain/networks/solana/new_pools?page=1 ...");
-  const newPools = await fetchCG<NewPoolsResponse>(
+  newPools = await fetchCG<NewPoolsResponse>(
     "/onchain/networks/solana/new_pools",
     { page: "1" }
   );
@@ -182,6 +253,8 @@ async function main(): Promise<void> {
       }
     }
   }
+
+  await captureMintSnapshots(newPools.data ?? []);
 }
 
 main().catch((err) => {

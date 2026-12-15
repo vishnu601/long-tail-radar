@@ -323,6 +323,16 @@
   border-color: var(--low-border);
 }
 
+.flagRevoked {
+  background: var(--low-bg);
+  border-color: var(--low-border);
+}
+
+.flagUnknown {
+  background: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
 .flagUntriggered {
   background: var(--bg-subtle);
   border-color: var(--border-color);
@@ -365,6 +375,16 @@
   border: 1px solid var(--accent);
 }
 
+.solanaTag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
 .flagStatusBadge {
   font-size: 0.72rem;
   font-weight: 700;
@@ -392,6 +412,32 @@
 .flagUntriggered .flagMessage {
   font-size: 0.82rem;
   color: var(--text-secondary);
+}
+
+.flagWhy {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.rawValues {
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.rawValues code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--text-primary);
+  word-break: break-all;
 }
 
 .flagDivider {

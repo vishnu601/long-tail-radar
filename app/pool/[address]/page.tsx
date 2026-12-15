@@ -30,6 +30,7 @@ const FLAG_LABELS: Record<RiskFlagId, string> = {
   volume_anomaly: "Volume Anomaly",
   extreme_volatility: "Extreme Volatility",
   fdv_overhang: "FDV Overhang",
+  mint_freeze_authority: "Creator can still mint / freeze",
 };
 
 const SEVERITY_ORDER: Record<RiskFlag["severity"], number> = {
@@ -116,7 +117,15 @@ function severityBadgeClass(severity: RiskFlag["severity"]): string {
 }
 
 function flagCardClass(flag: RiskFlag): string {
-  if (!flag.triggered) return `${styles.flagItem} ${styles.flagUntriggered}`;
+  if (!flag.triggered) {
+    if (flag.authorityDetail?.status === "revoked") {
+      return `${styles.flagItem} ${styles.flagRevoked}`;
+    }
+    if (flag.authorityDetail?.status === "unknown") {
+      return `${styles.flagItem} ${styles.flagUnknown}`;
+    }
+    return `${styles.flagItem} ${styles.flagUntriggered}`;
+  }
   if (flag.severity === "high") {
     return `${styles.flagItem} ${styles.flagTriggeredHigh}`;
   }
@@ -248,6 +257,9 @@ function SparklineChart({ candles }: { candles: Candle[] }) {
 
 function FlagRow({ flag }: { flag: RiskFlag }) {
   const isCohort = flag.id === "liquidity_vs_cohort";
+  const isAuthority = flag.id === "mint_freeze_authority";
+  const authDetail = flag.authorityDetail;
+
   return (
     <li className={flagCardClass(flag)}>
       <div className={styles.flagTop}>
@@ -258,10 +270,23 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
           {isCohort && (
             <span className={styles.cohortTag}>Cohort comparison</span>
           )}
+          {isAuthority && (
+            <span className={styles.solanaTag}>Solana RPC</span>
+          )}
         </div>
         {flag.triggered ? (
           <span className={severityBadgeClass(flag.severity)}>
             {flag.severity} risk
+          </span>
+        ) : authDetail?.status === "revoked" ? (
+          <span className={`${styles.flagStatusBadge} ${styles.riskLow}`}>
+            Authorities revoked ✓
+          </span>
+        ) : authDetail?.status === "unknown" ? (
+          <span
+            className={`${styles.flagStatusBadge} ${styles.flagStatusMuted}`}
+          >
+            Couldn&apos;t check
           </span>
         ) : (
           <span
@@ -272,6 +297,39 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
         )}
       </div>
       <p className={styles.flagMessage}>{flag.message}</p>
+      {flag.whyItMatters && (
+        <p className={styles.flagWhy}>{flag.whyItMatters}</p>
+      )}
+      {authDetail && (
+        <div className={styles.rawValues}>
+          <span>
+            mintAuthority:{" "}
+            <code>
+              {authDetail.status === "unknown"
+                ? "unknown"
+                : (authDetail.mintAuthority ?? "null")}
+            </code>
+          </span>
+          <span>
+            freezeAuthority:{" "}
+            <code>
+              {authDetail.status === "unknown"
+                ? "unknown"
+                : (authDetail.freezeAuthority ?? "null")}
+            </code>
+          </span>
+          {authDetail.program && (
+            <span>
+              program: <code>{authDetail.program}</code>
+            </span>
+          )}
+          {authDetail.mintAddress && (
+            <span>
+              mint: <code>{authDetail.mintAddress}</code>
+            </span>
+          )}
+        </div>
+      )}
     </li>
   );
 }
@@ -565,7 +623,7 @@ export default function PoolDetailPage({
                 <>
                   {orderedFlags.triggered.length > 0 && (
                     <div className={styles.flagDivider}>
-                      <span>Checks not triggered</span>
+                      <span>Checks passed / not triggered</span>
                     </div>
                   )}
                   <ul className={styles.flagList}>

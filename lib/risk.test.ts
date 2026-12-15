@@ -224,3 +224,84 @@ test("score: Low when no flags triggered", () => {
   const result = computeRisk(pool, [pool]);
   assert.equal(result.score, "Low");
 });
+
+// --- mint_freeze_authority ---
+
+test("mint_freeze_authority: active mintAuthority triggers high severity and High score", () => {
+  const pool = basePool({ baseTokenMint: "Mint111111111111111111111111111111111111111" });
+  const result = computeRisk(pool, [pool], {
+    status: "checked",
+    mintAddress: "Mint111111111111111111111111111111111111111",
+    program: "spl-token",
+    mintAuthority: "AuthMint11111111111111111111111111111111111",
+    freezeAuthority: null,
+  });
+  const f = flag(result, "mint_freeze_authority");
+  assert.equal(f.triggered, true);
+  assert.equal(f.severity, "high");
+  assert.equal(result.score, "High");
+  assert.match(f.message, /Creator can still mint/);
+  assert.equal(f.authorityDetail?.status, "active");
+  assert.equal(
+    f.authorityDetail?.mintAuthority,
+    "AuthMint11111111111111111111111111111111111"
+  );
+  assert.equal(f.authorityDetail?.freezeAuthority, null);
+  assert.ok(f.whyItMatters && f.whyItMatters.length > 10);
+});
+
+test("mint_freeze_authority: active freezeAuthority triggers high severity and High score", () => {
+  const pool = basePool({ baseTokenMint: "Mint111111111111111111111111111111111111111" });
+  const result = computeRisk(pool, [pool], {
+    status: "checked",
+    mintAddress: "Mint111111111111111111111111111111111111111",
+    program: "spl-token-2022",
+    mintAuthority: null,
+    freezeAuthority: "AuthFreeze111111111111111111111111111111111",
+  });
+  const f = flag(result, "mint_freeze_authority");
+  assert.equal(f.triggered, true);
+  assert.equal(f.severity, "high");
+  assert.equal(result.score, "High");
+  assert.match(f.message, /Creator can still freeze/);
+  assert.equal(f.authorityDetail?.status, "active");
+  assert.equal(f.authorityDetail?.mintAuthority, null);
+  assert.equal(
+    f.authorityDetail?.freezeAuthority,
+    "AuthFreeze111111111111111111111111111111111"
+  );
+});
+
+test("mint_freeze_authority: both revoked is untriggered positive check", () => {
+  const pool = basePool({ baseTokenMint: "Mint111111111111111111111111111111111111111" });
+  const result = computeRisk(pool, [pool], {
+    status: "checked",
+    mintAddress: "Mint111111111111111111111111111111111111111",
+    program: "spl-token-2022",
+    mintAuthority: null,
+    freezeAuthority: null,
+  });
+  const f = flag(result, "mint_freeze_authority");
+  assert.equal(f.triggered, false);
+  assert.equal(f.severity, "low");
+  assert.equal(result.score, "Low");
+  assert.match(f.message, /Authorities revoked ✓/);
+  assert.equal(f.authorityDetail?.status, "revoked");
+  assert.equal(f.authorityDetail?.mintAuthority, null);
+  assert.equal(f.authorityDetail?.freezeAuthority, null);
+});
+
+test("mint_freeze_authority: unknown is neutral and does not inflate score", () => {
+  const pool = basePool();
+  const result = computeRisk(pool, [pool], {
+    status: "unknown",
+    mintAddress: null,
+    reason: "RPC timeout",
+  });
+  const f = flag(result, "mint_freeze_authority");
+  assert.equal(f.triggered, false);
+  assert.equal(f.severity, "low");
+  assert.equal(result.score, "Low");
+  assert.match(f.message, /couldn't check/);
+  assert.equal(f.authorityDetail?.status, "unknown");
+});

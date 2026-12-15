@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631309
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "Hoi6tWrPMneNj88MRjXRYNsrYJXNGch41FZYwB3NRdGu"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "Hoi6tWrPMneNj88MRjXRYNsrYJXNGch41FZYwB3NRdGu",
+                  "name": "Clip",
+                  "symbol": "Clip",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/580864a694b94462.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 371
+      },
+      "executable": false,
+      "lamports": 1284925,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 371
+    }
+  },
+  "id": 1
+}

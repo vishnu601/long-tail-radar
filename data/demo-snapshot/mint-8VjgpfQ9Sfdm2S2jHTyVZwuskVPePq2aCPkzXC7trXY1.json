@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631300
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "8VjgpfQ9Sfdm2S2jHTyVZwuskVPePq2aCPkzXC7trXY1"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "8VjgpfQ9Sfdm2S2jHTyVZwuskVPePq2aCPkzXC7trXY1",
+                  "name": "XmasPad",
+                  "symbol": "XMAS",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/bafkreial6xy3n54uxztujxd54sa3sy7wwav2neeqgpkdhea353hd4ezf6u"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "999997526135180"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 409
+      },
+      "executable": false,
+      "lamports": 2389350,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 409
+    }
+  },
+  "id": 1
+}

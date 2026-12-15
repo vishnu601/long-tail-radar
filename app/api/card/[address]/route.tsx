@@ -1,89 +1,10 @@
 import { ImageResponse } from "next/og";
-import { fetchCG } from "@/lib/coingecko";
-import { getCached } from "@/lib/cache";
-import { isDemoMode, readSnapshot } from "@/lib/demoSnapshot";
+import { loadNewPoolsCohort, loadPoolDetail } from "@/lib/pools";
 import { computeRisk } from "@/lib/risk";
-import type { Pool } from "@/lib/types";
+import { getMintAuthority } from "@/lib/solana";
+import type { RiskFlag } from "@/lib/types";
 
 export const runtime = "nodejs";
-
-/**
- * Raw GeckoTerminal "pool" resource shape — duplicated from
- * app/api/pools/[address]/route.ts / app/api/pools/new/route.ts because
- * Next.js route modules may only export HTTP method handlers / route config,
- * so this route can't import helpers from its siblings. Keep these mapping
- * functions in sync if the upstream response shape changes.
- */
-type RawPoolAttributes = {
-  address: string;
-  name: string;
-  pool_created_at: string;
-  reserve_in_usd: string;
-  fdv_usd: string | null;
-  market_cap_usd: string | null;
-  volume_usd: { h24: string };
-  price_change_percentage: { h24: string | null };
-};
-
-type RawPoolResource = {
-  id: string;
-  type: string;
-  attributes: RawPoolAttributes;
-  relationships: {
-    dex: { data: { id: string } };
-    base_token?: { data: { id: string } };
-  };
-};
-
-type RawNewPoolsResponse = { data: RawPoolResource[] };
-type RawSinglePoolResponse = { data: RawPoolResource };
-
-function mapRawPool(raw: RawPoolResource): Pool {
-  const a = raw.attributes;
-  return {
-    address: a.address,
-    name: a.name,
-    dex: raw.relationships.dex.data.id,
-    createdAt: a.pool_created_at,
-    liquidityUsd: Number(a.reserve_in_usd),
-    volume24hUsd: Number(a.volume_usd.h24),
-    fdvUsd: a.fdv_usd == null ? null : Number(a.fdv_usd),
-    priceChange24hPct:
-      a.price_change_percentage.h24 == null ? null : Number(a.price_change_percentage.h24),
-  };
-}
-
-/** Same 60s cache key as app/api/pools/new/route.ts — reuses the radar's cohort. */
-async function loadNewPoolsCohort(): Promise<Pool[]> {
-  return getCached("pools:new", 60_000, async () => {
-    const raw = isDemoMode()
-      ? await readSnapshot<RawNewPoolsResponse>("new-pools.json")
-      : await fetchCG<RawNewPoolsResponse>("/onchain/networks/solana/new_pools", { page: "1" });
-    return raw.data.map(mapRawPool);
-  });
-}
-
-/**
- * Same demo-snapshot fallback as app/api/pools/[address]/route.ts: only 3 of
- * the 20 demo pools have a dedicated pool-<address>.json file, so fall back
- * to the matching cohort entry instead of throwing ENOENT.
- */
-async function loadPool(address: string, cohort: Pool[]): Promise<Pool> {
-  return getCached(`pool:${address}`, 180_000, async () => {
-    if (isDemoMode()) {
-      try {
-        const raw = await readSnapshot<RawSinglePoolResponse>(`pool-${address}.json`);
-        return mapRawPool(raw.data);
-      } catch {
-        const fromCohort = cohort.find((p) => p.address === address);
-        if (fromCohort) return fromCohort;
-        throw new Error("Pool not found in demo snapshot");
-      }
-    }
-    const raw = await fetchCG<RawSinglePoolResponse>(`/onchain/networks/solana/pools/${address}`);
-    return mapRawPool(raw.data);
-  });
-}
 
 // Same color convention as app/page.module.css's .riskLow/.riskMedium/.riskHigh.
 const BADGE_COLORS: Record<"Low" | "Medium" | "High", { fg: string; bg: string; border: string }> = {
@@ -106,14 +27,44 @@ function cardStyle() {
   };
 }
 
+function authorityBadgeColors(status: "active" | "revoked" | "unknown"): {
+  fg: string;
+  bg: string;
+  border: string;
+} {
+  if (status === "active") {
+    return { fg: "#fca5a5", bg: "rgba(239, 68, 68, 0.18)", border: "#ef4444" };
+  }
+  if (status === "revoked") {
+    return { fg: "#86efac", bg: "rgba(34, 197, 94, 0.16)", border: "#22c55e" };
+  }
+  return { fg: "#cbd5e1", bg: "#1e293b", border: "#475569" };
+}
+
+function getAuthorityLine(mintFlag?: RiskFlag): {
+  status: "active" | "revoked" | "unknown";
+  text: string;
+} {
+  const detailStatus = mintFlag?.authorityDetail?.status;
+  if (detailStatus === "active" && mintFlag) {
+    return { status: "active", text: mintFlag.message };
+  }
+  if (detailStatus === "revoked") {
+    return { status: "revoked", text: "Solana Mint & Freeze: Authorities revoked" };
+  }
+  return { status: "unknown", text: "Solana Mint & Freeze: couldn't check" };
+}
+
 function renderCard(opts: {
   title: string;
   subtitle: string;
   score: "Low" | "Medium" | "High" | null;
   lines: string[];
+  authority?: { status: "active" | "revoked" | "unknown"; text: string };
 }) {
-  const { title, subtitle, score, lines } = opts;
+  const { title, subtitle, score, lines, authority } = opts;
   const colors = score ? BADGE_COLORS[score] : { fg: "#94a3b8", bg: "#1e293b", border: "#334155" };
+  const authColors = authority ? authorityBadgeColors(authority.status) : null;
 
   return new ImageResponse(
     (
@@ -142,13 +93,46 @@ function renderCard(opts: {
               {score ? `${score} Risk` : "Unavailable"}
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "28px" }}>
+          {authority && authColors && (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                padding: "12px 20px",
+                borderRadius: "10px",
+                fontSize: "24px",
+                fontWeight: 600,
+                color: authColors.fg,
+                backgroundColor: authColors.bg,
+                border: `1px solid ${authColors.border}`,
+                marginTop: "8px",
+              }}
+            >
+              <span>{authority.text}</span>
+              {authority.status === "revoked" && (
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke={authColors.fg}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              )}
+            </div>
+          )}
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "14px" }}>
             {lines.map((line, i) => (
               <div
                 key={i}
                 style={{
                   display: "flex",
-                  fontSize: "28px",
+                  fontSize: "27px",
                   lineHeight: 1.4,
                   color: "#e2e8f0",
                 }}
@@ -159,7 +143,7 @@ function renderCard(opts: {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: "22px", color: "#64748b" }}>
-          Data via CoinGecko API · Not financial advice.
+          Data via CoinGecko API & Solana RPC · Not financial advice.
         </div>
       </div>
     ),
@@ -174,16 +158,21 @@ export async function GET(
   const { address } = await params;
   try {
     const cohort = await loadNewPoolsCohort();
-    const pool = await loadPool(address, cohort);
-    const risk = computeRisk(pool, cohort);
-    const triggered = risk.flags.filter((f) => f.triggered).slice(0, 2);
-    const lines = triggered.length > 0 ? triggered.map((f) => f.message) : ["No flags triggered."];
+    const pool = await loadPoolDetail(address, cohort);
+    const mintStatus = await getMintAuthority(pool.baseTokenMint ?? null);
+    const risk = computeRisk(pool, cohort, mintStatus);
+    const mintFlag = risk.flags.find((f) => f.id === "mint_freeze_authority");
+    const triggered = risk.flags
+      .filter((f) => f.id !== "mint_freeze_authority" && f.triggered)
+      .slice(0, 2);
+    const lines = triggered.length > 0 ? triggered.map((f) => f.message) : ["No other risk flags triggered."];
 
     return renderCard({
       title: pool.name,
       subtitle: pool.dex,
       score: risk.score,
       lines,
+      authority: getAuthorityLine(mintFlag),
     });
   } catch (err) {
     console.error(

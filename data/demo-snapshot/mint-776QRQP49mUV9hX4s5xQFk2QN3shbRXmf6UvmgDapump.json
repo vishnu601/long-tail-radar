@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 481631303
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "776QRQP49mUV9hX4s5xQFk2QN3shbRXmf6UvmgDapump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "776QRQP49mUV9hX4s5xQFk2QN3shbRXmf6UvmgDapump",
+                  "name": "TwoStrangers",
+                  "symbol": "TWO",
+                  "updateAuthority": null,
+                  "uri": "https://turbo-gateway.com/YJ2XMtJ-cpC2CKG2CvBQpEWSVOlvylNNnC8nFOai1X8?ext=json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 411
+      },
+      "executable": false,
+      "lamports": 1387925,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 411
+    }
+  },
+  "id": 1
+}
