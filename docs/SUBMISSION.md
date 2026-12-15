@@ -23,15 +23,20 @@ Earn, Global).
 **Public GitHub repo link**
 `[ FILL IN — after human pushes the public repo ]`
 
+**X posts with risk cards**
+`[ FILL IN — links to the 2-3 X posts drafted in docs/X_POSTS.md ]`
+
+**Embed in the wild (optional)**
+`[ FILL IN — URL of a page you control that iframes /embed/<address> ]`
+
 **Demo video link**
 `[ FILL IN — YouTube/Loom/X link, up to 3 min, recorded per docs/DEMO_SCRIPT.md ]`
 
 **Longer description**
 
 Newly listed, low-cap Solana pools are where the most interesting (and most
-dangerous) activity happens — but every existing dashboard (DexScreener,
-Birdeye, and the 648+ other submissions in this track) shows the same raw
-numbers and leaves the "is this sketchy?" judgment to the viewer. Long-Tail
+dangerous) activity happens — but the usual dashboards (DexScreener,
+Birdeye and similar) show the raw numbers and leaves the "is this sketchy?" judgment to the viewer. Long-Tail
 Radar answers that question directly: it fetches CoinGecko's on-chain
 Solana pool data, runs it through a 7-flag explainable risk engine, and
 shows a plain-English reason for every flag alongside the real numbers it
@@ -83,8 +88,8 @@ after 5 seconds and degrades to "couldn't check" without blocking the page.
 | Design and demo | Colour-coded radar, flag breakdown, risk card, embed widget, and a 90-second scripted demo. |
 
 **Team / author**
-vishnu601 (GitHub) `[ FILL IN if the submission form wants a full name/
-display name beyond the GitHub handle ]`
+vishnu601 (GitHub). (If the form asks for a full name, type it
+in the form itself; it is not stored in this repo.)
 
 **AI-assistance disclosure**
 
