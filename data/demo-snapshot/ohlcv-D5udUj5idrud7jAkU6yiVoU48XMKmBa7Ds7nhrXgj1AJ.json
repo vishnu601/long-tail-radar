@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "db3eb381-5790-43a0-97b9-33d70a14e3a9",
+    "type": "ohlcv_request_response",
+    "attributes": {
+      "ohlcv_list": [
+        [
+          1797296400,
+          0.000011228850285735437,
+          0.000012988311953182026,
+          0.000011228850285735437,
+          0.000012870892259676277,
+          35247.64852725946
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "base": {
+      "name": "XmasPad",
+      "symbol": "XMAS",
+      "coingecko_coin_id": null,
+      "address": "8VjgpfQ9Sfdm2S2jHTyVZwuskVPePq2aCPkzXC7trXY1"
+    },
+    "quote": {
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "coingecko_coin_id": "wrapped-solana",
+      "address": "So11111111111111111111111111111111111111112"
+    }
+  }
+}
