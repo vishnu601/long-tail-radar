@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "31f33fa5-1240-48fd-a06d-de16ebe8184d",
+    "type": "ohlcv_request_response",
+    "attributes": {
+      "ohlcv_list": [
+        [
+          1797296400,
+          0.000001926733562309703,
+          0.0000029783110757819194,
+          0.000001617408517950306,
+          0.0000016428845878993877,
+          1471.6138763619413
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "base": {
+      "name": "Kiwito Junior",
+      "symbol": "Kiwito",
+      "coingecko_coin_id": null,
+      "address": "9GtoJMmgd66NWGDJ7KEHFBbZ1pERVNT182hTi3bGPRbx"
+    },
+    "quote": {
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "coingecko_coin_id": "wrapped-solana",
+      "address": "So11111111111111111111111111111111111111112"
+    }
+  }
+}
