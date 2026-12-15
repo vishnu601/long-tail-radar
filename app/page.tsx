@@ -239,6 +239,18 @@ export default function RadarPage() {
         >
           Watchlist{pinned.length > 0 ? ` (${pinned.length})` : ""} →
         </Link>
+        <Link
+          href="/methodology"
+          style={{
+            alignSelf: "flex-start",
+            fontSize: "0.85rem",
+            fontWeight: 600,
+            color: "var(--accent)",
+            textDecoration: "none",
+          }}
+        >
+          How we score →
+        </Link>
       </header>
 
       <section className={styles.toolbar} aria-label="Pool filters and sorting">

@@ -93,5 +93,13 @@ fi
 code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/watchlist")
 [ "$code" = "200" ] && pass "watchlist page (/watchlist) returns 200" || fail "watchlist page — HTTP $code"
 
+# 9. Methodology page renders every flag id.
+code=$(curl -s -o /tmp/smoke-method.html -w "%{http_code}" "$BASE_URL/methodology")
+if [ "$code" = "200" ] && grep -q "mint_freeze_authority" /tmp/smoke-method.html && grep -q "liquidity_vs_cohort" /tmp/smoke-method.html; then
+  pass "methodology page (/methodology) returns 200 and lists the flags"
+else
+  fail "methodology page — HTTP $code or missing flag ids"
+fi
+
 echo "== $([ "$FAIL" = 0 ] && echo PASSED || echo FAILED) =="
 exit "$FAIL"

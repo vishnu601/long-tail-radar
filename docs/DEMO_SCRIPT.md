@@ -20,12 +20,13 @@ if you want to use the remaining time.
 
 | Time | Click / action | Say (1 short sentence) | Must be visible |
 |---|---|---|---|
-| 0:00–0:10 | Open the deployed app (`/`). | "Long-Tail Radar scores brand-new Solana pools for risk, using CoinGecko's on-chain data." | Header tagline, the "Not financial advice" footer, the demo-data badge, a table of new Solana pools each with a color-coded risk badge and a 1-line headline reason. |
-| 0:10–0:20 | Toggle the sort control between risk score and age. | "You can re-rank by risk or by age — no reload, it's the same fetched data." | The table re-ranking live, same rows, no network spinner/page refresh. |
-| 0:20–0:45 | Click a High-risk pool row. | "Here's the flag breakdown — every flag explains itself in plain English with the real numbers behind it." | Pool detail page: name/pair, 24h sparkline (or its "no chart available" empty state), the flag-breakdown card with each triggered flag's message and numbers. |
-| 0:45–1:05 | Click "Get shareable risk card." Show the "Copy link" / "Copy embed code" buttons; paste the embed snippet somewhere visible. | "One click turns that into a shareable card or a real embeddable widget — not a screenshot." | The rendered PNG risk card (pool name, risk badge, top 2 flags, CoinGecko credit, disclaimer) and the actual embed `<iframe>` snippet text on screen. |
-| 1:05–1:20 | Go back, click a second, Low-risk pool's card. | "Same engine, a different verdict with its own numbers — this is computed, not hardcoded." | The Low-risk card next to (or right after) the High-risk one, visibly different badge/flags/numbers. |
-| 1:20–1:30 | Open `/embed/<address>` standalone in a new tab. | "And this is the widget itself, live, ready for someone else's site." | The embed page rendering with no app nav chrome, footer credit and disclaimer still visible. |
+| 0:00-0:10 | Open `/`. | "Long-Tail Radar scores brand-new Solana pools for risk, using CoinGecko's on-chain data and a direct Solana RPC check." | Header, demo-data badge, table of new pools with risk badges and one-line reasons. |
+| 0:10-0:18 | Toggle the sort between risk and age. | "Re-rank by risk or age, no reload." | Table re-ranking live. |
+| 0:18-0:40 | Click a High-risk pool. Scroll to the "Creator can still mint / freeze" flag. | "This is the Solana-native rug check: it reads the token's mint and freeze authority straight from the chain. Active means the creator can still print tokens or freeze holders." | Pool detail, the authority flag with raw `mintAuthority` / `freezeAuthority` values and the "Solana RPC" tag; other flags with their numbers. |
+| 0:40-0:55 | Click "How this threshold was chosen" on a flag, landing on `/methodology`. Scroll briefly. | "Every threshold is documented: why it was chosen, what it catches, its false positives, and the honest limits." | `/methodology` showing a flag's threshold, false positives and data source. |
+| 0:55-1:10 | Back on the pool, click "Get shareable risk card". | "One click gives a shareable card or an embeddable widget." | The PNG card with its top flags, CoinGecko credit and disclaimer. |
+| 1:10-1:22 | Open a Low-risk pool's card (ideally one showing "Authorities revoked"). | "Same engine, different verdict, computed per pool." | Visibly different badge, flags and numbers. |
+| 1:22-1:30 | Open `/embed/<address>` in a new tab. | "And this is the widget itself, ready for someone else's site." | Embed page with footer credit and disclaimer. |
 
 This is `scripts/smoke.sh`'s target path — if a beat breaks on camera, it's
 a real regression, not a staging artifact.

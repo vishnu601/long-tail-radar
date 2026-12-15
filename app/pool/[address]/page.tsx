@@ -297,6 +297,12 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
         )}
       </div>
       <p className={styles.flagMessage}>{flag.message}</p>
+      <Link
+        href={`/methodology#${flag.id}`}
+        style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent)" }}
+      >
+        How this threshold was chosen →
+      </Link>
       {flag.whyItMatters && (
         <p className={styles.flagWhy}>{flag.whyItMatters}</p>
       )}

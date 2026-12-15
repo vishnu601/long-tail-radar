@@ -33,7 +33,7 @@ dangerous) activity happens — but every existing dashboard (DexScreener,
 Birdeye, and the 648+ other submissions in this track) shows the same raw
 numbers and leaves the "is this sketchy?" judgment to the viewer. Long-Tail
 Radar answers that question directly: it fetches CoinGecko's on-chain
-Solana pool data, runs it through a 6-flag explainable risk engine, and
+Solana pool data, runs it through a 7-flag explainable risk engine, and
 shows a plain-English reason for every flag alongside the real numbers it
 was computed from, so nothing is a black box.
 
@@ -44,30 +44,43 @@ and a real embeddable `<iframe>` widget for dropping a pool's risk card into
 someone else's site or post — because on a track judged on "would people
 share it," the share artifact is the product, not a bolt-on.
 
-What differentiates it from a generic dashboard is the 6th risk flag,
-`liquidity_vs_cohort`: instead of another fixed dollar threshold, it
-compares a pool's liquidity/FDV ratio against the median of that same ratio
-across the other pools fetched in the same batch, and flags pools in the
-bottom quartile of their own cohort. It self-calibrates to current market
-conditions at zero extra API cost, which is the "original and accurate"
-answer this track's own judging lens asks for, rather than a number picked
-once at design time.
+Two things set it apart from a generic dashboard. First, a Solana-native
+rug check: it reads each token's mint and freeze authority directly from
+Solana RPC and says plainly whether the creator can still print tokens or
+freeze holders. Second, a cohort-relative flag, `liquidity_vs_cohort`, which
+compares a pool's liquidity/FDV ratio against the other pools in the same
+batch and flags the bottom quartile, so the cut-off moves with the market at
+no extra API cost. Every threshold is documented on a "How we score" page
+with its rationale, known false positives and limits. The thresholds are
+judgment-based heuristics and have not been backtested, and the page says so.
 
 **How CoinGecko API is used**
 
-All data is CoinGecko's on-chain (GeckoTerminal-powered) Solana API on the
-free Demo plan: `new_pools` for the radar list, per-pool detail for the
-freshest numbers, and OHLCV for the sparkline. The risk engine
-(`lib/risk.ts`) computes all 6 flags live from those fields for every pool;
+All market data is CoinGecko's on-chain (GeckoTerminal-powered) Solana API on
+the free Demo plan: `new_pools` for the radar list and every risk input
+(liquidity, volume, FDV, price change, age, base-token mint), per-pool detail
+for the single-pool view, and `ohlcv/hour` for the sparkline. The risk engine
+(`lib/risk.ts`) computes all 7 flags live from those fields for every pool;
 nothing is canned. See README.md for the full endpoint list.
 
 **How Solana is used**
 
-Every data point — pool identity, DEX (Raydium/Orca/Meteora/etc.),
-liquidity, volume, FDV, price change, OHLCV — is on-chain Solana DEX data.
-It's deliberately read-only display: no wallet, program, or transaction
-integration, by design (a safety choice per this project's own constraints,
-not a rules requirement) — see README.md for the full note.
+Pool data is on-chain Solana DEX data (Raydium, Orca, Meteora and others)
+via CoinGecko. In addition, `lib/solana.ts` calls Solana JSON-RPC
+`getAccountInfo` (jsonParsed) on each pool's base-token mint to read
+`mintAuthority` and `freezeAuthority`, for both SPL Token and Token-2022
+mints. It is read-only (no wallet, keys, signing or transactions), times out
+after 5 seconds and degrades to "couldn't check" without blocking the page.
+
+**Mapping to the judging criteria**
+
+| Criterion | Where it shows |
+|---|---|
+| Usefulness | Plain-English risk verdict per new pool, with the numbers behind it, shareable as a card or embed, plus a watchlist. |
+| CoinGecko data at work | `new_pools`, pool detail and OHLCV drive every flag, the radar, the sparkline and the cards. |
+| Execution | Unit tests, a smoke script over the whole demo path, a recorded-snapshot demo mode, graceful degradation on OHLCV and RPC failures, documented methodology. |
+| Solana integration | Direct RPC mint/freeze authority check (SPL Token and Token-2022) on top of on-chain DEX data. |
+| Design and demo | Colour-coded radar, flag breakdown, risk card, embed widget, and a 90-second scripted demo. |
 
 **Team / author**
 vishnu601 (GitHub) `[ FILL IN if the submission form wants a full name/
@@ -75,10 +88,7 @@ display name beyond the GitHub handle ]`
 
 **AI-assistance disclosure**
 
-This project was built overnight by an AI orchestrator (Claude Code, acting
-as lead) that planned the architecture, wrote the core risk engine and
-integration code itself, and dispatched well-specified implementation
-packets to Codex and Antigravity as labor, reviewing and testing every
-piece before merging it. A human set up the environment and will handle
-the demo recording, deployment, and submission. No test results, metrics,
-or user counts in this repo are fabricated.
+This project was built with Claude Code (lead and orchestrator), Codex and
+Antigravity (implementation and review). A human set up the environment and
+handles the demo recording, deployment and submission. No test results,
+metrics or user counts in this repo are fabricated.

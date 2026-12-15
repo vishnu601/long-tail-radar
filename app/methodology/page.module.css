@@ -1,0 +1,66 @@
+.page {
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --code-bg: rgba(100, 116, 139, 0.12);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1.5rem;
+  line-height: 1.55;
+}
+.back {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.title {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.lede {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+.flag {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 0 0 1rem;
+}
+.flag h2 {
+  margin: 0 0 0.15rem;
+  font-size: 1.1rem;
+}
+.flagId {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.flag dl {
+  margin: 0.75rem 0 0;
+}
+.flag dt {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.flag dd {
+  margin: 0.1rem 0 0;
+}
+.page code {
+  background: var(--code-bg);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.section h2 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.section ul {
+  padding-left: 1.2rem;
+}
