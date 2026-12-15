@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Cross-origin iframe smoke test for the /embed/[address] route.
+
+  This file is intentionally NOT part of the Next.js app — it's a plain
+  static HTML scratch file meant to be served from a *different* origin
+  than the Next dev server (different port counts as a different origin
+  for frame-ancestors purposes).
+
+  Usage:
+    1. Start the Next dev server on its usual port:
+         npm run dev            # http://localhost:3000
+    2. Get a real pool address, e.g.:
+         curl -s localhost:3000/api/pools/new \
+           | python3 -c "import json,sys;print(json.load(sys.stdin)['pools'][0]['address'])"
+    3. Edit the ADDRESS placeholder below with that address.
+    4. Serve THIS file from a different port (different origin):
+         cd scripts && python3 -m http.server 8099
+    5. Open http://localhost:8099/embed-test.html in a browser.
+
+  Expected: the card renders inside the iframe below (pool name, risk
+  badge, 1-2 flag messages, footer credit line) with no "refused to
+  connect" / blocked-frame error.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Long-Tail Radar — embed cross-origin test</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 2rem;
+        background: #f3f4f6;
+      }
+      iframe {
+        border: 2px dashed #9ca3af;
+        display: block;
+      }
+      p {
+        max-width: 500px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Embed cross-origin test</h1>
+    <p>
+      This page is served from a different origin/port than the Next.js dev
+      server. If the card below renders (pool name, risk badge, flag
+      messages, footer), the embed route is not being blocked from framing.
+    </p>
+    <iframe
+      src="http://localhost:3000/embed/REPLACE_WITH_REAL_ADDRESS"
+      width="400"
+      height="300"
+      title="Long-Tail Radar embed"
+    ></iframe>
+  </body>
+</html>
