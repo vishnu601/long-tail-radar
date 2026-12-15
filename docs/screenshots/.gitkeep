@@ -1,0 +1,8 @@
+Place 2-4 screenshots/GIFs here before final submission (per RULES.md §4):
+- radar.png — the radar table view (/)
+- pool-detail.png — flag breakdown + sparkline (/pool/[address])
+- risk-card.png — the shareable risk card image (/api/card/[address])
+- embed.png — the standalone embed widget (/embed/[address])
+
+Referenced from README.md. No images are committed by the orchestrator —
+this is a human TODO, see HUMAN_TODO.md.
