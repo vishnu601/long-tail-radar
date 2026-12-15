@@ -63,11 +63,24 @@ async function loadNewPoolsCohort(): Promise<Pool[]> {
   });
 }
 
-async function loadPool(address: string): Promise<Pool> {
+/**
+ * Same demo-snapshot fallback as app/api/pools/[address]/route.ts: only 3 of
+ * the 20 demo pools have a dedicated pool-<address>.json file, so fall back
+ * to the matching cohort entry instead of throwing ENOENT.
+ */
+async function loadPool(address: string, cohort: Pool[]): Promise<Pool> {
   return getCached(`pool:${address}`, 180_000, async () => {
-    const raw = isDemoMode()
-      ? await readSnapshot<RawSinglePoolResponse>(`pool-${address}.json`)
-      : await fetchCG<RawSinglePoolResponse>(`/onchain/networks/solana/pools/${address}`);
+    if (isDemoMode()) {
+      try {
+        const raw = await readSnapshot<RawSinglePoolResponse>(`pool-${address}.json`);
+        return mapRawPool(raw.data);
+      } catch {
+        const fromCohort = cohort.find((p) => p.address === address);
+        if (fromCohort) return fromCohort;
+        throw new Error("Pool not found in demo snapshot");
+      }
+    }
+    const raw = await fetchCG<RawSinglePoolResponse>(`/onchain/networks/solana/pools/${address}`);
     return mapRawPool(raw.data);
   });
 }
@@ -160,7 +173,8 @@ export async function GET(
 ): Promise<Response> {
   const { address } = await params;
   try {
-    const [pool, cohort] = await Promise.all([loadPool(address), loadNewPoolsCohort()]);
+    const cohort = await loadNewPoolsCohort();
+    const pool = await loadPool(address, cohort);
     const risk = computeRisk(pool, cohort);
     const triggered = risk.flags.filter((f) => f.triggered).slice(0, 2);
     const lines = triggered.length > 0 ? triggered.map((f) => f.message) : ["No flags triggered."];
@@ -171,7 +185,12 @@ export async function GET(
       score: risk.score,
       lines,
     });
-  } catch {
+  } catch (err) {
+    console.error(
+      `card/[address]: failed to render risk card: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
     return renderCard({
       title: "Pool data unavailable",
       subtitle: address,

@@ -15,6 +15,7 @@ import styles from "./page.module.css";
 type PoolDetailResponse = {
   pool: Pool;
   risk: RiskResult;
+  demoMode?: boolean;
 };
 
 type OhlcvState =
@@ -274,6 +275,17 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
     </li>
   );
 }
+
+/**
+ * Best-effort initial guess for demo-mode, read at module scope so the very
+ * first server-rendered HTML (before the client fetch completes) can show
+ * the "demo data" badge immediately — important since judges may view the
+ * raw page before/without JS fully hydrating. This route is server-rendered
+ * per-request (dynamic, due to the address param), so this reflects the
+ * real runtime server env; the client-fetched `demoMode` field from the API
+ * response (authoritative) overrides it once data loads.
+ */
+const SSR_DEMO_MODE_GUESS = process.env.DEMO_MODE === "1";
 
 const WATCHLIST_KEY = "longtail-watchlist";
 
@@ -610,6 +622,11 @@ export default function PoolDetailPage({
 
       <footer className={`disclaimer ${styles.footer}`}>
         Data via CoinGecko API. Not financial advice.
+        {(detail?.demoMode ?? SSR_DEMO_MODE_GUESS) && (
+          <div className={styles.demoModeNote}>
+            Demo data — recorded CoinGecko snapshot (not live).
+          </div>
+        )}
       </footer>
     </main>
   );

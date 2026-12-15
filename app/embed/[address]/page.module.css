@@ -78,6 +78,10 @@
   padding-top: 0.35rem;
 }
 
+.demoModeNote {
+  margin-top: 0.15rem;
+}
+
 .state {
   margin: auto;
   font-size: 0.85rem;

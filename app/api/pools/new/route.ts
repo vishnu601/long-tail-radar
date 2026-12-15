@@ -66,9 +66,13 @@ export async function GET(): Promise<Response> {
     for (const pool of pools) {
       risks[pool.address] = computeRisk(pool, pools);
     }
-    return Response.json({ pools, risks });
+    return Response.json({ pools, risks, demoMode: isDemoMode() });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return Response.json({ error: message }, { status: 502 });
+    console.error(
+      `pools/new: failed to load pools: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+    return Response.json({ error: "Pool feed unavailable" }, { status: 502 });
   }
 }

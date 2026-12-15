@@ -61,11 +61,26 @@ async function loadNewPoolsCohort(): Promise<Pool[]> {
   });
 }
 
-async function loadPool(address: string): Promise<Pool> {
+/**
+ * Loads a single pool's detail. In DEMO_MODE, only 3 of the 20 pools listed
+ * in new-pools.json have a dedicated pool-<address>.json snapshot file. For
+ * the rest, fall back to synthesizing the detail from the matching entry in
+ * the new-pools cohort (which is already loaded for the risk calc) instead
+ * of throwing ENOENT — every pool in the radar must be clickable.
+ */
+async function loadPool(address: string, cohort: Pool[]): Promise<Pool> {
   return getCached(`pool:${address}`, 180_000, async () => {
-    const raw = isDemoMode()
-      ? await readSnapshot<RawSinglePoolResponse>(`pool-${address}.json`)
-      : await fetchCG<RawSinglePoolResponse>(`/onchain/networks/solana/pools/${address}`);
+    if (isDemoMode()) {
+      try {
+        const raw = await readSnapshot<RawSinglePoolResponse>(`pool-${address}.json`);
+        return mapRawPool(raw.data);
+      } catch {
+        const fromCohort = cohort.find((p) => p.address === address);
+        if (fromCohort) return fromCohort;
+        throw new Error("Pool not found in demo snapshot");
+      }
+    }
+    const raw = await fetchCG<RawSinglePoolResponse>(`/onchain/networks/solana/pools/${address}`);
     return mapRawPool(raw.data);
   });
 }
@@ -76,11 +91,16 @@ export async function GET(
 ): Promise<Response> {
   try {
     const { address } = await params;
-    const [pool, cohort] = await Promise.all([loadPool(address), loadNewPoolsCohort()]);
+    const cohort = await loadNewPoolsCohort();
+    const pool = await loadPool(address, cohort);
     const risk = computeRisk(pool, cohort);
-    return Response.json({ pool, risk });
+    return Response.json({ pool, risk, demoMode: isDemoMode() });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return Response.json({ error: message }, { status: 502 });
+    console.error(
+      `pools/[address]: failed to load pool detail: ${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+    return Response.json({ error: "Pool detail unavailable" }, { status: 502 });
   }
 }

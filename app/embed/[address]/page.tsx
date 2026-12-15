@@ -4,7 +4,16 @@ import { use, useCallback, useEffect, useState } from "react";
 import type { Pool, RiskResult } from "@/lib/types";
 import styles from "./page.module.css";
 
-type PoolDetailResponse = { pool: Pool; risk: RiskResult };
+type PoolDetailResponse = { pool: Pool; risk: RiskResult; demoMode?: boolean };
+
+/**
+ * Best-effort initial guess for demo-mode so the badge shows in the raw
+ * server-rendered HTML before the client fetch completes — this route is
+ * server-rendered per-request (dynamic, due to the address param), so this
+ * reflects the real runtime server env. The fetched `demoMode` field is
+ * authoritative once data loads.
+ */
+const SSR_DEMO_MODE_GUESS = process.env.DEMO_MODE === "1";
 
 function riskBadgeClass(score: RiskResult["score"]): string {
   if (score === "High") return `${styles.riskBadge} ${styles.riskHigh}`;
@@ -49,6 +58,11 @@ export default function EmbedPage({
     return (
       <div className={styles.card}>
         <p className={styles.state}>Loading…</p>
+        {SSR_DEMO_MODE_GUESS && (
+          <div className={styles.demoModeNote}>
+            Demo data — recorded CoinGecko snapshot (not live).
+          </div>
+        )}
       </div>
     );
   }
@@ -57,6 +71,11 @@ export default function EmbedPage({
     return (
       <div className={styles.card}>
         <p className={styles.state}>Unable to load pool.</p>
+        {SSR_DEMO_MODE_GUESS && (
+          <div className={styles.demoModeNote}>
+            Demo data — recorded CoinGecko snapshot (not live).
+          </div>
+        )}
       </div>
     );
   }
@@ -88,6 +107,11 @@ export default function EmbedPage({
 
       <footer className={styles.footer}>
         Long-Tail Radar · Data via CoinGecko · Not financial advice
+        {(data.demoMode ?? SSR_DEMO_MODE_GUESS) && (
+          <div className={styles.demoModeNote}>
+            Demo data — recorded CoinGecko snapshot (not live).
+          </div>
+        )}
       </footer>
     </div>
   );
