@@ -62,6 +62,35 @@ function riskBadgeClass(score: RiskResult["score"]): string {
   return `${styles.riskBadge} ${styles.riskLow}`;
 }
 
+const WATCHLIST_KEY = "longtail-watchlist";
+
+function readWatchlist(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(WATCHLIST_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === "string" && x.length > 0)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleWatchlistAddress(address: string): string[] {
+  const current = readWatchlist();
+  const next = current.includes(address)
+    ? current.filter((a) => a !== address)
+    : [...current, address];
+  try {
+    window.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage write errors
+  }
+  return next;
+}
+
 export default function RadarPage() {
   const router = useRouter();
   const [data, setData] = useState<PoolsNewResponse | null>(null);
@@ -69,6 +98,11 @@ export default function RadarPage() {
   const [error, setError] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortKey>("risk");
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [pinned, setPinned] = useState<string[]>([]);
+
+  useEffect(() => {
+    setPinned(readWatchlist());
+  }, []);
 
   const loadPools = useCallback(async () => {
     setLoading(true);
@@ -145,6 +179,18 @@ export default function RadarPage() {
             financial advice.
           </span>
         </h1>
+        <Link
+          href="/watchlist"
+          style={{
+            alignSelf: "flex-start",
+            fontSize: "0.85rem",
+            fontWeight: 600,
+            color: "var(--accent)",
+            textDecoration: "none",
+          }}
+        >
+          Watchlist{pinned.length > 0 ? ` (${pinned.length})` : ""} →
+        </Link>
       </header>
 
       <section className={styles.toolbar} aria-label="Pool filters and sorting">
@@ -240,6 +286,7 @@ export default function RadarPage() {
                 <th className={styles.numCol}>24h Volume</th>
                 <th className={styles.numCol}>FDV</th>
                 <th>Risk</th>
+                <th className={styles.numCol}>Watchlist</th>
               </tr>
             </thead>
             <tbody>
@@ -248,6 +295,7 @@ export default function RadarPage() {
                 const score = risk?.score ?? "Low";
                 const reason = getTopFlagMessage(risk);
                 const href = `/pool/${encodeURIComponent(pool.address)}`;
+                const isPinned = pinned.includes(pool.address);
 
                 return (
                   <tr
@@ -283,6 +331,36 @@ export default function RadarPage() {
                     <td className={styles.riskCell}>
                       <span className={riskBadgeClass(score)}>{score}</span>
                       <p className={styles.riskReason}>{reason}</p>
+                    </td>
+                    <td className={styles.numCol}>
+                      <button
+                        type="button"
+                        aria-pressed={isPinned}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPinned(toggleWatchlistAddress(pool.address));
+                        }}
+                        style={{
+                          appearance: "none",
+                          border: isPinned
+                            ? "1px solid var(--accent)"
+                            : "1px solid var(--border-color)",
+                          background: isPinned
+                            ? "var(--accent-bg)"
+                            : "var(--bg-surface)",
+                          color: isPinned
+                            ? "var(--accent)"
+                            : "var(--text-secondary)",
+                          fontSize: "0.78rem",
+                          fontWeight: isPinned ? 600 : 500,
+                          padding: "0.3rem 0.6rem",
+                          borderRadius: "6px",
+                          cursor: "pointer",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {isPinned ? "Unpin" : "Pin to watchlist"}
+                      </button>
                     </td>
                   </tr>
                 );

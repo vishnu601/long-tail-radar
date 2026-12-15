@@ -275,6 +275,35 @@ function FlagRow({ flag }: { flag: RiskFlag }) {
   );
 }
 
+const WATCHLIST_KEY = "longtail-watchlist";
+
+function readWatchlist(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(WATCHLIST_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === "string" && x.length > 0)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleWatchlistAddress(address: string): string[] {
+  const current = readWatchlist();
+  const next = current.includes(address)
+    ? current.filter((a) => a !== address)
+    : [...current, address];
+  try {
+    window.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage write errors
+  }
+  return next;
+}
+
 export default function PoolDetailPage({
   params,
 }: {
@@ -288,6 +317,11 @@ export default function PoolDetailPage({
   const [error, setError] = useState<string | null>(null);
   const [ohlcv, setOhlcv] = useState<OhlcvState>({ status: "loading" });
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [isPinned, setIsPinned] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsPinned(readWatchlist().includes(address));
+  }, [address]);
 
   const loadPoolData = useCallback(async () => {
     setLoading(true);
@@ -363,12 +397,46 @@ export default function PoolDetailPage({
         <Link href="/" className={styles.backLink}>
           ← Back to Radar
         </Link>
-        <a
-          href={`/api/card/${encodeURIComponent(address)}`}
-          className={styles.cardButton}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: "0.5rem",
+          }}
         >
-          Get shareable risk card
-        </a>
+          <button
+            type="button"
+            aria-pressed={isPinned}
+            onClick={() => {
+              const next = toggleWatchlistAddress(address);
+              setIsPinned(next.includes(address));
+            }}
+            style={{
+              appearance: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              fontSize: "0.85rem",
+              fontWeight: 600,
+              color: isPinned ? "var(--accent)" : "var(--text-secondary)",
+              background: isPinned ? "var(--accent-bg)" : "var(--bg-surface)",
+              border: isPinned
+                ? "1px solid var(--accent)"
+                : "1px solid var(--border-color)",
+              borderRadius: "6px",
+              padding: "0.4rem 0.8rem",
+              cursor: "pointer",
+            }}
+          >
+            {isPinned ? "Unpin" : "Pin to watchlist"}
+          </button>
+          <a
+            href={`/api/card/${encodeURIComponent(address)}`}
+            className={styles.cardButton}
+          >
+            Get shareable risk card
+          </a>
+        </div>
       </nav>
 
       {loading && (
