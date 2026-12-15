@@ -106,18 +106,37 @@ test("loadOhlcv: demo mode, missing snapshot file -> { unavailable: true }", asy
 });
 
 test("loadOhlcv: demo mode, snapshot present -> { candles }", async () => {
+  // Snapshot files store the raw CoinGecko envelope verbatim, same shape
+  // as the live API response — not pre-parsed candles.
   const deps: LoadOhlcvDeps = {
     isDemoMode: () => true,
     fetchCG: async () => {
       throw new Error("should not be called in demo mode");
     },
-    readSnapshot: async () => [
-      [1765708800, 0.0041, 0.0045, 0.0039, 0.0042, 18213.4],
-    ],
+    readSnapshot: async () => ({
+      data: {
+        attributes: {
+          ohlcv_list: [[1765708800, 0.0041, 0.0045, 0.0039, 0.0042, 18213.4]],
+        },
+      },
+    }),
   };
 
   const result = await loadOhlcv("SNAPSHOT_ADDRESS", deps);
   assert.deepEqual(result, {
     candles: [[1765708800, 0.0041, 0.0045, 0.0039, 0.0042, 18213.4]],
   });
+});
+
+test("loadOhlcv: demo mode, snapshot present but malformed -> { unavailable: true }", async () => {
+  const deps: LoadOhlcvDeps = {
+    isDemoMode: () => true,
+    fetchCG: async () => {
+      throw new Error("should not be called in demo mode");
+    },
+    readSnapshot: async () => ({ not: "the right shape" }),
+  };
+
+  const result = await loadOhlcv("SNAPSHOT_ADDRESS", deps);
+  assert.deepEqual(result, { unavailable: true });
 });

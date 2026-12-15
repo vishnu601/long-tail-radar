@@ -72,12 +72,14 @@ export async function loadOhlcv(
 ): Promise<OhlcvResult> {
   if (deps.isDemoMode()) {
     try {
-      const candles = await deps.readSnapshot<Candle[]>(
-        `ohlcv-${address}.json`
-      );
+      // Snapshot files store the raw CoinGecko envelope verbatim (same
+      // shape as the live API), not pre-parsed candles — run it through
+      // the same parser as the live path.
+      const raw = await deps.readSnapshot<unknown>(`ohlcv-${address}.json`);
+      const candles = parseOhlcvResponse(raw);
       return { candles };
     } catch {
-      // Snapshot missing for this address — degrade cleanly, never throw.
+      // Snapshot missing/malformed for this address — degrade cleanly, never throw.
       return UNAVAILABLE;
     }
   }
