@@ -187,7 +187,7 @@ export default function MethodologyPage() {
             real CoinGecko and Solana RPC responses, and says so on every
             page.
           </li>
-          <li>Data via CoinGecko. Not financial advice.</li>
+          <li>Data by CoinGecko API. Not financial advice.</li>
         </ul>
       </section>
     </main>

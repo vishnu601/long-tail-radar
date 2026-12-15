@@ -62,4 +62,4 @@ to or backtested against historical pools**. The reasoning for each:
   signals.
 - Low means none of the 7 flags fired, not that a token is safe.
 - Demo mode serves a recorded snapshot, labelled on every page.
-- Data via CoinGecko. Not financial advice.
+- Data by CoinGecko API. Not financial advice.

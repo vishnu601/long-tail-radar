@@ -685,7 +685,7 @@ export default function PoolDetailPage({
       )}
 
       <footer className={`disclaimer ${styles.footer}`}>
-        Data via CoinGecko API. Not financial advice.
+        Data by CoinGecko API. Not financial advice.
         {(detail?.demoMode ?? SSR_DEMO_MODE_GUESS) && (
           <div className={styles.demoModeNote}>
             Demo data — recorded CoinGecko snapshot (not live).

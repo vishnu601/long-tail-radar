@@ -223,7 +223,7 @@ export default function RadarPage() {
         <h1 className={styles.title}>
           Long-Tail Radar{" "}
           <span className={styles.titleSubtitle}>
-            — new Solana pools, scored for risk. Data via CoinGecko. Not
+            — new Solana pools, scored for risk. Data by CoinGecko API. Not
             financial advice.
           </span>
         </h1>
@@ -447,7 +447,7 @@ export default function RadarPage() {
       )}
 
       <footer className={`disclaimer ${styles.footer}`}>
-        Data via CoinGecko API. Not financial advice.
+        Data by CoinGecko API. Not financial advice.
         {(data?.demoMode ?? SSR_DEMO_MODE_GUESS) && (
           <div className={styles.demoModeNote}>
             Demo data — recorded CoinGecko snapshot (not live).

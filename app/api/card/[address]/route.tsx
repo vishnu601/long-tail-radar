@@ -143,7 +143,7 @@ function renderCard(opts: {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: "22px", color: "#64748b" }}>
-          Data via CoinGecko API & Solana RPC · Not financial advice.
+          Data by CoinGecko API · Solana RPC · Not financial advice.
         </div>
       </div>
     ),

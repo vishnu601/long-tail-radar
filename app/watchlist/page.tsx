@@ -251,7 +251,7 @@ export default function WatchlistPage() {
       )}
 
       <footer className={`disclaimer ${styles.footer}`}>
-        Data via CoinGecko API. Not financial advice.
+        Data by CoinGecko API. Not financial advice.
       </footer>
     </main>
   );

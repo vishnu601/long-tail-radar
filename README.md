@@ -13,7 +13,7 @@ obviously sketchy, and why?" read, and a crypto writer who wants a clean card
 or widget to drop into a post.
 
 > Not financial advice. Risk flags are explainable heuristics, not
-> predictions. Data via [CoinGecko](https://www.coingecko.com/en/api).
+> predictions. Data by [CoinGecko API](https://www.coingecko.com/en/api).
 
 ## Features
 

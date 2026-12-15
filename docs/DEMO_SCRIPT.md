@@ -20,7 +20,7 @@ if you want to use the remaining time.
 
 | Time | Click / action | Say (1 short sentence) | Must be visible |
 |---|---|---|---|
-| 0:00-0:10 | Open `/`. | "Long-Tail Radar scores brand-new Solana pools for risk, using CoinGecko's on-chain data and a direct Solana RPC check." | Header, demo-data badge, table of new pools with risk badges and one-line reasons. |
+| 0:00-0:10 | Open `/` with a High-risk pool already visible at the top (sort by risk). Within the first 5 seconds, click it so the flag lands on screen. | "This pool just launched and Long-Tail Radar already flags it: creator can still mint, thin liquidity." | A risky pool being flagged within 5 seconds; header, demo-data badge, risk badges. |
 | 0:10-0:18 | Toggle the sort between risk and age. | "Re-rank by risk or age, no reload." | Table re-ranking live. |
 | 0:18-0:40 | Click a High-risk pool. Scroll to the "Creator can still mint / freeze" flag. | "This is the Solana-native rug check: it reads the token's mint and freeze authority straight from the chain. Active means the creator can still print tokens or freeze holders." | Pool detail, the authority flag with raw `mintAuthority` / `freezeAuthority` values and the "Solana RPC" tag; other flags with their numbers. |
 | 0:40-0:55 | Click "How this threshold was chosen" on a flag, landing on `/methodology`. Scroll briefly. | "Every threshold is documented: why it was chosen, what it catches, its false positives, and the honest limits." | `/methodology` showing a flag's threshold, false positives and data source. |

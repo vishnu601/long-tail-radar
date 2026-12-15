@@ -130,7 +130,7 @@ export default function EmbedPage({
       </ul>
 
       <footer className={styles.footer}>
-        Long-Tail Radar · Data via CoinGecko & Solana RPC · Not financial advice
+        Long-Tail Radar · Data by CoinGecko API · Solana RPC · Not financial advice
         {(data.demoMode ?? SSR_DEMO_MODE_GUESS) && (
           <div className={styles.demoModeNote}>
             Demo data — recorded CoinGecko snapshot (not live).
